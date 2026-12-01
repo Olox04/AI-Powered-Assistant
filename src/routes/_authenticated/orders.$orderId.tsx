@@ -355,7 +355,8 @@ function ReceiptNotFound() {
   );
 }
 
-function ReceiptError({ error, reset }: { error: Error; reset: () => void }) {
+function ReceiptError({ error: rawError, reset }: { error: unknown; reset: () => void }) {
+  const error = rawError instanceof Error ? rawError : new Error(String(rawError));
   const router = useRouter();
   return (
     <div className="mx-auto max-w-lg p-10 text-center">
